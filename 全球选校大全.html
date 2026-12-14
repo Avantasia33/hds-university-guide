@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大维空间 · 全球选校大全</title>
+<meta name="description" content="本科与硕士全球选校手册离线合集 · 大维空间">
+<style>
+:root{--cream:#f3e7d2;--muted:#cbb89a;--gold:#e8c25a;--gold-d:#c9a24a;--line:rgba(217,195,163,.22);--panel:rgba(44,34,24,.46);--panel2:rgba(26,20,15,.52);--ink:#f7efe0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{background:#1b1510;color:var(--ink);font-family:"Microsoft YaHei","微软雅黑",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+.bg-img,.tint,.vignette{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-img{background:url('./site/global/athens.jpg') center center/cover no-repeat;filter:blur(3px) brightness(.97) saturate(1.05);transform:scale(1.06)}
+.tint{background:radial-gradient(130% 70% at 50% -6%,rgba(110,138,196,.16),rgba(110,138,196,0) 55%),radial-gradient(120% 85% at 50% 118%,rgba(182,122,60,.18),rgba(182,122,60,0) 60%),linear-gradient(165deg,rgba(46,35,23,.30),rgba(24,18,12,.50))}
+.vignette{background:radial-gradient(130% 130% at 50% 34%,rgba(0,0,0,0) 52%,rgba(8,6,3,.42) 100%)}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;justify-content:center;gap:11px;opacity:.9;margin-bottom:16px}
+.brand svg{width:30px;height:30px;color:var(--gold)}
+.brand b{font-size:14px;font-weight:600;letter-spacing:.24em;color:var(--gold)}
+.brand i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+header.top{text-align:center;padding:8px 0 4px}
+header.top .kicker{color:var(--gold);font-size:12px;letter-spacing:.34em;font-weight:600}
+header.top h1{font-size:clamp(32px,5.4vw,54px);margin:12px 0 10px;letter-spacing:.04em;line-height:1.12;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+header.top p{color:var(--muted);font-size:clamp(13px,1.5vw,15.5px);margin:0 auto;max-width:880px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.lead{margin:22px auto 18px;padding:15px 20px;max-width:940px;text-align:center;border:1px solid var(--line);border-radius:15px;color:var(--muted);font-size:13px;
+ background:linear-gradient(180deg,rgba(44,34,24,.52),rgba(28,22,15,.42));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.28)}
+.lead b{color:var(--cream);font-weight:600}
+.entries{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 22px}
+.entries a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:600;color:var(--gold);
+ border:1px solid rgba(232,194,90,.4);border-radius:999px;padding:8px 18px;background:rgba(28,22,15,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.18s}
+.entries a:hover{background:rgba(232,194,90,.16);transform:translateY(-1px)}
+.entries a svg{width:13px;height:13px}
+.search{display:block;width:100%;max-width:940px;margin:0 auto 22px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;
+ background:rgba(255,253,248,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font-family:inherit;font-size:13.5px;outline:none}
+.search::placeholder{color:rgba(203,184,154,.75)}
+.search:focus{border-color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.col{background:linear-gradient(180deg,rgba(44,34,24,.30),rgba(26,20,14,.34));border:1px solid var(--line);border-radius:20px;padding:16px;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 34px rgba(0,0,0,.26)}
+.col-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 14px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.col-hd .ttl{display:flex;align-items:center;gap:10px}
+.col-hd .bar{width:4px;height:16px;border-radius:2px;background:var(--gold)}
+.col-hd h2{font-size:17px;margin:0;letter-spacing:.04em;font-weight:600}
+.col-hd .en{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.col-hd .all{font-size:11.5px;color:var(--gold);text-decoration:none;border:1px solid rgba(232,194,90,.34);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.col-hd .all:hover{background:rgba(232,194,90,.14)}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;position:relative;overflow:hidden;text-decoration:none;color:inherit;
+ background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:16px 17px 15px;
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.28);transition:.2s}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--rc)}
+.card:hover{transform:translateY(-3px);border-color:var(--rc);box-shadow:0 16px 38px rgba(0,0,0,.4)}
+.card.hide{display:none}
+.card .flag{width:42px;height:28px;border-radius:5px;overflow:hidden;margin-bottom:10px;border:1px solid rgba(255,255,255,.22);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.card .flag svg{display:block;width:100%;height:100%}
+.card h2{font-size:16px;margin:0 0 2px;line-height:1.3}
+.card .en{color:var(--rc);font-size:10.5px;margin-bottom:9px;letter-spacing:.03em;font-weight:600}
+.card .desc{font-size:12.5px;color:var(--ink);opacity:.92;flex:1;margin-bottom:11px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.meta span{font-size:10px;padding:3px 9px;border-radius:6px;font-weight:600;background:rgba(232,194,90,.13);color:var(--gold);border:1px solid rgba(232,194,90,.3)}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:flex-start;
+ font-size:12.5px;font-weight:700;padding:9px 13px;border-radius:9px;background:var(--rc);color:#241405}
+.go svg{flex:0 0 13px;width:13px;height:13px}
+footer{margin-top:38px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.9}
+footer b{color:var(--gold);font-weight:600}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.col{padding:14px}}
+@media(max-width:560px){.wrap{padding-left:12px;padding-right:12px}header.top h1{font-size:30px}.col-hd h2{font-size:15px}.card{padding:14px 15px}}
+</style>
+</head>
+<body>
+<div class="bg-img"></div><div class="tint"></div><div class="vignette"></div>
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 6 63 37 96 40 71 61 80 93 50 75 20 93 29 61 4 40 37 37Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="rgba(232,194,90,.10)"/></svg>
+    <span><b>大维空间</b><i>Higher-Dimensional Space</i></span>
+  </div>
+  <header class="top">
+    <div class="kicker">GLOBAL ADMISSIONS COLLECTION</div>
+    <h1>全球选校大全</h1>
+    <p>一站式入口 · 本科 / 硕士 · 美 / 英 / 港 / 新 / 加 / 澳 / 澳门。所有手册已完整下载到本地，断网也能打开。</p>
+  </header>
+  <div class="lead">覆盖 <b>27 个页面</b>，含排名、课程体系、语言与笔面试要求、申请时间线与官方入口。数据为 <b>2026–2027 申请季</b>整理，正式申请请以各校当季官网为准。</div>
+  <div class="entries">
+    <a href="site/global/index.html"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 8 62.5 37.5 94 40 69.5 60 78 91 50 73 22 91 30.5 60 6 40 37.5 37.5Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" fill="rgba(232,194,90,.10)"/></svg> 全球本科选校总览</a>
+    <a href="site/global/pg/index.html"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 8 62.5 37.5 94 40 69.5 60 78 91 50 73 22 91 30.5 60 6 40 37.5 37.5Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" fill="rgba(232,194,90,.10)"/></svg> 全球硕士选校总览</a>
+  </div>
+  <input class="search" id="q" type="search" placeholder="搜索手册、地区或学校…" autocomplete="off">
+  <div class="cols">
+    <section class="col">
+      <div class="col-hd"><div class="ttl"><span class="bar"></span><div><h2>本科</h2><div class="en">Undergraduate</div></div></div><a class="all" href="site/global/index.html">进入总览 →</a></div>
+      <div class="cards" id="ug"><a class="card" style="--rc:#7ea8e0" href="site/global/hds-us-ug/college_guide.html" data-k="美国本科选校手册 united states · us news top 80">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><g fill="#b22234"><rect y="0" width="60" height="3.08"/><rect y="6.15" width="60" height="3.08"/><rect y="12.31" width="60" height="3.08"/><rect y="18.46" width="60" height="3.08"/><rect y="24.62" width="60" height="3.08"/><rect y="30.77" width="60" height="3.08"/><rect y="36.92" width="60" height="3.08"/></g><rect width="26" height="21.54" fill="#3c3b6e"/><g fill="#fff"><circle cx="4" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="16" cy="4" r="1.1"/><circle cx="22" cy="4" r="1.1"/><circle cx="7" cy="10" r="1.1"/><circle cx="13" cy="10" r="1.1"/><circle cx="19" cy="10" r="1.1"/><circle cx="4" cy="16" r="1.1"/><circle cx="10" cy="16" r="1.1"/><circle cx="16" cy="16" r="1.1"/><circle cx="22" cy="16" r="1.1"/></g></svg></div>
+  <h2>美国本科选校手册</h2>
+  <div class="en">United States · US News Top 80</div>
+  <div class="desc">US News 全美最佳综合性大学 Top 80 深度选校指南：排名、录取率、标化政策、申请轮次与本科申请官网直链，支持筛选与详情弹窗。</div>
+  <div class="meta"><span>US News Top 80</span><span>83 所院校</span><span>录取率 / 标化</span><span>申请轮次</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#e08a5a" href="site/global/uk/index.html" data-k="英国本科申请要求手册 united kingdom · qs 2027 top 20 · g5 王爱曼华">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="13"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></svg></div>
+  <h2>英国本科申请要求手册</h2>
+  <div class="en">United Kingdom · QS 2027 Top 20 · G5 王爱曼华</div>
+  <div class="desc">收录两本英国本科手册：① QS 2027 英国前 20 大学申请要求（A-Level / IB / AP+SAT-ACT、LNAT / UCAT / ESAT / TMUA / STEP 笔面试、官网与录取统计）；② 英国 G5 + 王爱曼华本科申请要求总览（2027/28 入学）。</div>
+  <div class="meta"><span>QS 2027 Top 20</span><span>G5 王爱曼华</span><span>两本手册</span><span>站内直达</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#e8c25a" href="site/hk/index.html" data-k="香港六大高校 2027 本科入学 hong kong · 6 universities">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#de2910"/><g transform="translate(30,20)" fill="#fff"><circle r="2.6"/><ellipse cx="0" cy="-8" rx="2.7" ry="5"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(288)"/></g></svg></div>
+  <h2>香港六大高校 2027 本科入学</h2>
+  <div class="en">Hong Kong · 6 Universities</div>
+  <div class="desc">港大 HKU、中大 CUHK、科大 HKUST、理大 PolyU、城大 CityU、浸会 HKBU 六校 2027 本科入学一页总览：A-Level / IB 收分、英语要求、非本地学费、早轮 / 全部截止与各校完整页面。</div>
+  <div class="meta"><span>香港六大</span><span>A-Level / IB</span><span>学费 / 截止</span><span>六校直达</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#d52b1e" href="site/global/singapore/index.html" data-k="新加坡四校本科申请手册 singapore · nus / ntu / smu / suss">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect width="60" height="20" fill="#d52b1e"/><g fill="#fff"><path d="M14 8 A6.5 6.5 0 1 0 14 17 A5.2 5.2 0 1 1 14 8 Z"/><circle cx="16.4" cy="9.4" r="1.1"/><circle cx="20.2" cy="12.1" r="1.1"/><circle cx="18.8" cy="16.5" r="1.1"/><circle cx="14" cy="16.5" r="1.1"/><circle cx="12.6" cy="12.1" r="1.1"/></g></svg></div>
+  <h2>新加坡四校本科申请手册</h2>
+  <div class="en">Singapore · NUS / NTU / SMU / SUSS</div>
+  <div class="desc">新加坡国立大学（NUS）、南洋理工大学（NTU）、新加坡管理大学（SMU）、新跃社科大学（SUSS）四校本科申请：开放与截止时间线、A-Level / IB / SAT 学术要求、雅思 / 托福、所需材料、131 个专业项目官网直链与学费参考。</div>
+  <div class="meta"><span>四校联动</span><span>131 个项目</span><span>2027 入学</span><span>官网直链</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#e0623c" href="site/global/canada_university_admissions.html" data-k="加拿大本科录取要求检索库 canada · 医博类 13 + 综合类 9">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#fff"/><rect width="15" height="40" fill="#d52b1e"/><rect x="45" width="15" height="40" fill="#d52b1e"/><g transform="translate(30,20) scale(0.30) translate(-50,-50)" fill="#d52b1e"><path d="M50 4 L58 26 L74 17 L68 37 L88 35 L75 49 L92 57 L70 63 L77 83 L57 71 L57 96 L43 96 L43 71 L23 83 L30 63 L8 57 L25 49 L12 35 L32 37 L26 17 L42 26 Z"/></g></svg></div>
+  <h2>加拿大本科录取要求检索库</h2>
+  <div class="en">Canada · 医博类 13 + 综合类 9</div>
+  <div class="desc">医博类 13 所 + 综合类 9 所，共 22 所大学本科录取要求：AL / AP / SAT / IB / OSSD、雅思 / 托福、笔面试、申请时间线（round / DDL）、文书、申请系统与官网。</div>
+  <div class="meta"><span>22 所大学</span><span>医博类 13</span><span>综合类 9</span><span>OUAC / 直申</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#7fc59a" href="site/au/index.html" data-k="澳洲本科申请要求对照手册 australia · 2026 int&#x27;l curriculum">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><g transform="scale(0.5)"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="13"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></g><g fill="#fff"><circle cx="42" cy="9" r="1.5"/><circle cx="50" cy="18" r="1.5"/><circle cx="41" cy="30" r="1.5"/><circle cx="52" cy="28" r="1.1"/><circle cx="30" cy="34" r="1.9"/><circle cx="16" cy="30" r="1.1"/></g></svg></div>
+  <h2>澳洲本科申请要求对照手册</h2>
+  <div class="en">Australia · 2026 Int&#x27;l Curriculum</div>
+  <div class="desc">2026 澳洲本科申请要求 · 国际课程成绩对照：ATAR 区间、A-Level / NCUK / IB / HKDSE / SAT / ACT / AP / OSSD / BC 省高中等多种体系换算与入学门槛。</div>
+  <div class="meta"><span>多校对照</span><span>ATAR 区间</span><span>A-Level/IB/AP</span><span>OSSD/HKDSE</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a></div>
+    </section>
+    <section class="col">
+      <div class="col-hd"><div class="ttl"><span class="bar"></span><div><h2>硕士</h2><div class="en">Postgraduate</div></div></div><a class="all" href="site/global/pg/index.html">进入总览 →</a></div>
+      <div class="cards" id="pg"><a class="card" style="--rc:#7ea8e0" href="site/global/usnews/index.html" data-k="美国硕士选校手册 united states · us news 2027 top 60">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="40" width="60"/><g fill="#b22234"><rect height="3.08" width="60" y="0"/><rect height="3.08" width="60" y="6.15"/><rect height="3.08" width="60" y="12.31"/><rect height="3.08" width="60" y="18.46"/><rect height="3.08" width="60" y="24.62"/><rect height="3.08" width="60" y="30.77"/><rect height="3.08" width="60" y="36.92"/></g><rect fill="#3c3b6e" height="21.54" width="26"/><g fill="#fff"><circle cx="4" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="16" cy="4" r="1.1"/><circle cx="22" cy="4" r="1.1"/><circle cx="7" cy="10" r="1.1"/><circle cx="13" cy="10" r="1.1"/><circle cx="19" cy="10" r="1.1"/><circle cx="4" cy="16" r="1.1"/><circle cx="10" cy="16" r="1.1"/><circle cx="16" cy="16" r="1.1"/><circle cx="22" cy="16" r="1.1"/></g></svg></div>
+  <h2>美国硕士选校手册</h2>
+  <div class="en">United States · US News 2027 TOP 60</div>
+  <div class="desc">US News 2027 全美最佳研究生院 · 2027 入学全日制硕士项目总览（按学院整理）：TOP 60 院校、各专业学院排名、项目要点、申请要求与官网直链，支持筛选与详情查看。</div>
+  <div class="meta"><span>US News 2027</span><span>TOP 60</span><span>按学院</span><span>硕士项目</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#c8102e" href="site/global/uk-taught-msc/index.html" data-k="英国十校授课型硕士项目大全 united kingdom · taught master&#x27;s 2027">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="13"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></svg></div>
+  <h2>英国十校授课型硕士项目大全</h2>
+  <div class="en">United Kingdom · Taught Master&#x27;s 2027</div>
+  <div class="desc">帝国理工 / 牛津 / 剑桥 / UCL / 爱丁堡 / KCL / 曼大 / 布里斯托 / LSE / 华威十校授课型硕士；含学院系所、语言要求、学费与官网入口。</div>
+  <div class="meta"><span>2027 入学</span><span>授课型 Taught</span><span>QS 2027 排序</span><span>1385 项目</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#e8c25a" href="site/global/hkpostgrad/index.html" data-k="香港高校（含大湾区校区）研究生全览 hong kong · greater bay area campuses">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#de2910" height="40" width="60"/><g fill="#fff" transform="translate(30,20)"><circle r="2.6"/><ellipse cx="0" cy="-8" rx="2.7" ry="5"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(288)"/></g></svg></div>
+  <h2>香港高校（含大湾区校区）研究生全览</h2>
+  <div class="en">Hong Kong · Greater Bay Area Campuses</div>
+  <div class="desc">香港高校（含大湾区校区）全日制授课型研究生项目全览：覆盖港校本部及大湾区校区硕士项目、入学要求、授课语言与申请截止日期，逐校逐专业整理。</div>
+  <div class="meta"><span>大湾区校区</span><span>授课型硕士</span><span>入学要求</span><span>申请截止</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#e0623c" href="site/global/hkmsc/index.html" data-k="香港六校硕士项目 · 中文授课标注 hong kong · 6 universities, cn-taught">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#de2910" height="40" width="60"/><g fill="#fff" transform="translate(30,20)"><circle r="2.6"/><ellipse cx="0" cy="-8" rx="2.7" ry="5"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(288)"/></g></svg></div>
+  <h2>香港六校硕士项目 · 中文授课标注</h2>
+  <div class="en">Hong Kong · 6 Universities, CN-taught</div>
+  <div class="desc">香港六校硕士项目全览，重点标注中文授课项目（含都会、岭南等），含学制、学费、授课语言、英语要求与首轮 / 次轮两轮申请截止。</div>
+  <div class="meta"><span>香港六校</span><span>中文授课标注</span><span>学制 / 学费</span><span>两轮申请</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#7fc59a" href="site/global/macau/index.html" data-k="澳门高校授课型研究生大全 macau · taught postgraduate">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#009b3a" height="40" width="60"/><g fill="#fff" transform="translate(30,21)"><ellipse cx="0" cy="0" rx="3.6" ry="8.5"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(60)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(120)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(180)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(240)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(300)"/><circle cx="0" cy="0" r="2.8"/></g><path d="M0 36 Q15 32 30 36 T60 36 V40 H0 Z" fill="#fff" opacity=".85"/><g fill="#fff"><circle cx="14" cy="9" r="1.5"/><circle cx="22" cy="6" r="1.5"/><circle cx="30" cy="5" r="1.5"/><circle cx="38" cy="6" r="1.5"/><circle cx="46" cy="9" r="1.5"/></g></svg></div>
+  <h2>澳门高校授课型研究生大全</h2>
+  <div class="en">Macau · Taught Postgraduate</div>
+  <div class="desc">澳门高校全日制授课型研究生项目大全：覆盖澳大、澳科大、理工、旅游等校硕士项目、入学门槛、授课语言与申请时间线，逐校逐专业整理。</div>
+  <div class="meta"><span>澳门高校</span><span>授课型硕士</span><span>入学门槛</span><span>申请时间线</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a>
+<a class="card" style="--rc:#e08a5a" href="site/global/singapore/index.html" data-k="新加坡公立大学授课型硕士总览 singapore · public universities">
+  <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#ef3340" height="20" width="60"/><rect fill="#fff" height="20" width="60" y="20"/><g transform="translate(15,10)"><circle fill="#fff" r="7"/><circle cx="3.2" fill="#ef3340" r="6"/></g><g fill="#fff" transform="translate(26,7)"><circle cx="0" cy="-3" r="1.4"/><circle cx="2.85" cy="-0.9" r="1.4"/><circle cx="1.76" cy="2.43" r="1.4"/><circle cx="-1.76" cy="2.43" r="1.4"/><circle cx="-2.85" cy="-0.9" r="1.4"/></g><g fill="#fff" transform="translate(33,12)"><circle cx="0" cy="-3" r="1.4"/><circle cx="2.85" cy="-0.9" r="1.4"/><circle cx="1.76" cy="2.43" r="1.4"/><circle cx="-1.76" cy="2.43" r="1.4"/><circle cx="-2.85" cy="-0.9" r="1.4"/></g><g fill="#fff" transform="translate(40,7)"><circle cx="0" cy="-3" r="1.4"/><circle cx="2.85" cy="-0.9" r="1.4"/><circle cx="1.76" cy="2.43" r="1.4"/><circle cx="-1.76" cy="2.43" r="1.4"/><circle cx="-2.85" cy="-0.9" r="1.4"/></g></svg></div>
+  <h2>新加坡公立大学授课型硕士总览</h2>
+  <div class="en">Singapore · Public Universities</div>
+  <div class="desc">新加坡公立大学全日制授课型硕士项目总览：覆盖 NUS、NTU、SMU 等校授课型硕士、入学要求、语言门槛、学费与申请轮次，逐校逐专业整理。</div>
+  <div class="meta"><span>公立大学</span><span>授课型硕士</span><span>入学要求</span><span>申请轮次</span></div>
+  <span class="go">查看手册 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7 M9 7 H17 V15"/></svg></span>
+</a></div>
+    </section>
+  </div>
+  <footer>大维空间 Higher-Dimensional Space &nbsp;|&nbsp; 全球选校大全 · 离线合集<br>各手册由「大维空间」独立整理，仅供选校参考，分数线与截止日期请以各校官方当季发布为准。</footer>
+</div>
+<script>
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var k=this.value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('hide',!!k && (c.getAttribute('data-k')||'').indexOf(k)<0);
+  });
+});
+</script>
+</body>
+</html>

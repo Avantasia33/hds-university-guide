@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  版权与许可声明 / COPYRIGHT & LICENSE
+  ----------------------------------------------------------------------------
+  本页面（含设计、文案、数据整理、配色与《雅典学园》背景的编排方式）的著作权
+  归「大维空间 Higher-Dimensional Space」所有。
+
+  许可范围（LIMITED LICENSE）：
+    · 允许：访客在屏幕上查看、通过本页链接跳转至各官方手册。
+    · 禁止（未经著作权人书面授权，不得）：
+        - 复制、转载、转售、再分发本页面或其衍生物；
+        - 将本页面内容/设计用于商业用途或据以制作竞品；
+        - 移除或修改本版权声明与「大维空间」署名。
+  任何变更、再发布仅可由著作权人或其授权协同者进行。
+  侵权联系：大维空间 Higher-Dimensional Space。
+  ============================================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>大维空间 · 全球硕士选校总览 · 美 / 港 / 澳 / 新</title>
+<style>
+  :root{
+    /* 拉斐尔《雅典学园》壁画基调：暖赭石 / 赤陶 / 天蓝拱顶 / 大理石米白 / sage 绿 / umber 暗影 */
+    --cream:#f3e7d2; --muted:#cbb89a; --gold:#e8c25a; --azure:#7ea8e0;
+    --terra:#e08a5a; --verm:#e0623c; --sage:#7fc59a;
+    --panel:rgba(44,34,24,.44); --panel2:rgba(26,20,13,.5); --line:rgba(217,195,163,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    color:var(--cream); line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh;
+    background:#1b1510; /* 兜底底色 */
+  }
+  /* 《雅典学园》壁画背景：轻度毛玻璃，仍可看清人物（根路径，/pg/ 子目录下同样生效） */
+  .bg-img{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:url('../athens.jpg') center center / cover no-repeat;
+    filter:blur(3px) brightness(.97) saturate(1.05);
+    transform:scale(1.06);
+  }
+  /* 壁画基调色罩：天蓝拱顶 + 暖赭地坪 + umber 主体（保留原有色调，透亮可辨人物） */
+  .tint{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(130% 70% at 50% -6%, rgba(110,138,196,.16), rgba(110,138,196,0) 55%),
+      radial-gradient(120% 85% at 50% 118%, rgba(182,122,60,.18), rgba(182,122,60,0) 60%),
+      linear-gradient(165deg, rgba(46,35,23,.24), rgba(24,18,12,.36));
+  }
+  /* 暗角，提升文字可读性 */
+  .vignette{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:radial-gradient(130% 130% at 50% 34%, rgba(0,0,0,0) 58%, rgba(8,6,3,.30) 100%);
+  }
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:46px 22px 80px}
+  /* 顶部品牌（非背景水印） */
+  .brand{
+    display:flex; align-items:center; gap:12px; justify-content:center;
+    margin:0 0 20px; opacity:.85; transition:opacity .25s ease;
+  }
+  .brand:hover{opacity:1}
+  .brand .mark{width:36px; height:36px; flex:0 0 36px; color:var(--gold);
+    filter:drop-shadow(0 0 10px rgba(232,194,90,.4))}
+  .brand .bt{display:flex; flex-direction:column; align-items:flex-start; line-height:1.2}
+  .brand .bt b{font-size:15px; font-weight:700; letter-spacing:.22em; color:var(--gold); white-space:nowrap}
+  .brand .bt i{font-style:normal; font-size:9.5px; letter-spacing:.26em; color:var(--muted); text-transform:uppercase; white-space:nowrap}
+  header.top{text-align:center; padding:12px 0 6px}
+  header.top .kicker{color:var(--gold); font-size:14px; letter-spacing:.34em; font-weight:700; text-transform:uppercase}
+  header.top h1{font-size:clamp(34px,5vw,52px); margin:14px 0 12px; letter-spacing:.03em; line-height:1.12;
+    text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  header.top p{color:var(--muted); font-size:clamp(15px,1.6vw,17px); margin:0 auto; max-width:860px;
+    text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .lead{
+    margin:28px auto 40px; padding:18px 22px; max-width:900px; text-align:center;
+    border:1px solid var(--line); border-radius:16px; color:var(--muted); font-size:14.5px;
+    background:linear-gradient(180deg,rgba(44,34,24,.5),rgba(28,22,15,.4));
+    backdrop-filter:blur(10px); box-shadow:0 8px 30px rgba(0,0,0,.3);
+  }
+  .lead b{color:var(--cream); font-weight:700}
+  /* 3 + 2 布局（与本科总览一致） */
+  .rows{display:flex; flex-direction:column; gap:22px}
+  .row{display:flex; flex-wrap:wrap; justify-content:center; gap:22px}
+  .card{
+    flex:1 1 300px; max-width:340px; min-width:260px;
+    display:flex; flex-direction:column; position:relative; overflow:hidden;
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--line); border-radius:18px; padding:22px 20px 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35); transition:.2s;
+  }
+  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:5px; background:var(--rc)}
+  .card:hover{transform:translateY(-4px); border-color:var(--rc); box-shadow:0 16px 42px rgba(0,0,0,.45)}
+  .card .flag{width:46px; height:31px; border-radius:5px; overflow:hidden; margin-bottom:12px;
+    border:1px solid rgba(255,255,255,.2); box-shadow:0 3px 10px rgba(0,0,0,.45)}
+  .card .flag svg{display:block; width:100%; height:100%}
+  .card h2{font-size:20px; margin:0 0 3px; line-height:1.3}
+  .card .en{color:var(--rc); font-size:11.5px; margin-bottom:14px; letter-spacing:.04em; font-weight:600; opacity:.95}
+  .card .desc{font-size:13.5px; color:var(--cream); flex:1; margin-bottom:16px; opacity:.95}
+  .meta{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px}
+  .meta span{font-size:11px; padding:4px 10px; border-radius:7px; font-weight:600;
+    background:rgba(232,194,90,.13); color:var(--gold); border:1px solid rgba(232,194,90,.32)}
+  .go{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    text-decoration:none; font-size:14.5px; font-weight:700; padding:12px 14px; border-radius:11px;
+    background:var(--rc); color:#241405; border:1px solid var(--rc); transition:.15s;
+    box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  .go:hover{filter:brightness(1.08); transform:translateY(-1px)}
+  .go svg{flex:0 0 14px; width:14px; height:14px}
+  /* 榜首角标（美国卡右上角，小巧不抢眼） */
+  .ribbon{
+    position:absolute; top:12px; right:-1px;
+    display:inline-flex; align-items:center; gap:5px;
+    background:linear-gradient(180deg,#f4d77a,#caa23c); color:#3a2a06;
+    font-size:10.5px; font-weight:800; letter-spacing:.08em; padding:4px 11px;
+    border-radius:9px 0 0 9px; box-shadow:0 4px 12px rgba(0,0,0,.35);
+  }
+  .ribbon svg{width:12px; height:12px}
+  footer{margin-top:54px; color:var(--muted); font-size:13px; text-align:center; line-height:1.95}
+  footer a{color:var(--gold); text-decoration:none}
+  footer .copy{margin-top:16px; font-size:12px; color:rgba(217,182,184,.78); line-height:1.85; border-top:1px solid rgba(217,195,163,.18); padding-top:14px}
+  footer .copy b{color:var(--gold); font-weight:700}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:12px; font-size:12px; color:var(--muted)}
+  .backtop{margin-top:10px; font-size:12px}
+  .backtop a{color:var(--azure); text-decoration:none; border:1px solid rgba(126,168,224,.4); padding:5px 12px; border-radius:9px}
+  @media(max-width:560px){ .card{flex:1 1 100%; max-width:420px} }
+
+  /* ===== 我的收藏（本地兜底版；云端配额可用后切换 cloud.database） ===== */
+  .card .fav{
+    margin-top:12px; align-self:flex-start;
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:13px; font-weight:700; cursor:pointer;
+    padding:8px 13px; border-radius:10px;
+    color:var(--gold); background:rgba(232,194,90,.10);
+    border:1px solid rgba(232,194,90,.45); transition:.15s;
+  }
+  .card .fav:hover{ background:rgba(232,194,90,.20) }
+  .card .fav.on{ color:#3a2a06; background:linear-gradient(180deg,#f4d77a,#caa23c); border-color:transparent }
+  .fav-fab{
+    position:fixed; right:18px; bottom:18px; z-index:6;
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:700; cursor:pointer;
+    padding:12px 18px; border-radius:30px; color:#241405;
+    background:linear-gradient(180deg,#f4d77a,#caa23c);
+    border:1px solid rgba(0,0,0,.15); box-shadow:0 8px 24px rgba(0,0,0,.4);
+  }
+  .fav-fab .badge{ background:rgba(0,0,0,.20); color:#fff; border-radius:20px; padding:1px 9px; font-size:12px }
+  .fav-panel{
+    position:fixed; right:18px; bottom:74px; z-index:6; width:300px; max-width:92vw;
+    max-height:64vh; overflow:auto; display:none;
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:16px;
+    padding:14px; box-shadow:0 16px 42px rgba(0,0,0,.5); color:var(--cream);
+  }
+  .fav-panel.show{ display:block }
+  .fav-panel h3{ margin:0 0 10px; font-size:14px; color:var(--gold); letter-spacing:.04em }
+  .fav-panel .empty{ font-size:12.5px; color:var(--muted) }
+  .fav-item{ display:flex; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--line); font-size:13px }
+  .fav-item:first-of-type{ border-top:none }
+  .fav-item a{ color:var(--cream); text-decoration:none; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .fav-item a:hover{ color:var(--gold) }
+  .fav-item .rm{ background:none; border:none; color:var(--verm); cursor:pointer; font-size:13px; font-weight:700 }
+  .fav-note{ margin-top:10px; font-size:11px; color:var(--muted); line-height:1.6; border-top:1px solid var(--line); padding-top:8px }
+
+  /* 登录弹窗（云端账号，用于按用户隔离收藏） */
+  .auth-mask{ position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; background:rgba(8,6,3,.55); backdrop-filter:blur(4px) }
+  .auth-mask.show{ display:flex }
+  .auth-card{ position:relative; width:344px; max-width:92vw; background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:18px; padding:24px 22px; box-shadow:0 20px 60px rgba(0,0,0,.6); color:var(--cream) }
+  .auth-card h3{ margin:0 0 6px; font-size:17px; color:var(--gold) }
+  .auth-sub{ margin:0 0 14px; font-size:12.5px; color:var(--muted); line-height:1.6 }
+  .auth-card label{ display:block; font-size:12px; color:var(--muted); margin:10px 0 5px }
+  .auth-card input{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:rgba(0,0,0,.25); color:var(--cream); font-size:14px; outline:none }
+  .auth-card input:focus{ border-color:var(--gold) }
+  .auth-btn{ width:100%; margin-top:14px; padding:11px; border:none; border-radius:11px; font-size:14.5px; font-weight:700; cursor:pointer; background:linear-gradient(180deg,#f4d77a,#caa23c); color:#241405 }
+  .auth-btn:disabled{ opacity:.6; cursor:default }
+  .auth-toggle{ display:flex; gap:8px; margin:14px 0 4px }
+  .auth-toggle span{ flex:1; text-align:center; font-size:12.5px; padding:8px; border-radius:9px; cursor:pointer; border:1px solid var(--line); color:var(--muted) }
+  .auth-toggle span.active{ color:#241405; background:linear-gradient(180deg,#f4d77a,#caa23c); border-color:transparent; font-weight:700 }
+  .auth-link{ background:none; border:none; color:var(--azure); cursor:pointer; font-size:12px; margin-top:10px; text-decoration:underline }
+  .auth-x{ position:absolute; top:10px; right:14px; background:none; border:none; color:var(--muted); font-size:22px; line-height:1; cursor:pointer }
+  .auth-err{ margin:6px 0 0; padding:9px 11px; border-radius:9px; font-size:12px; background:rgba(224,98,60,.18); color:#ffb9a3; border:1px solid rgba(224,98,60,.4) }
+  .auth-busy{ margin-top:12px; font-size:12px; color:var(--muted); text-align:center }
+</style>
+</head>
+<body>
+  <!-- 《雅典学园》壁画背景 + 基调色罩 + 暗角 -->
+  <div class="bg-img"></div>
+  <div class="tint"></div>
+  <div class="vignette"></div>
+
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3" viewBox="0 0 100 100">
+        <rect height="26" width="26" x="22" y="22"></rect>
+        <rect height="26" width="26" x="52" y="52"></rect>
+        <path d="M22 22 L52 52 M48 22 L78 52 M22 48 L52 78 M48 48 L78 78"></path>
+      </svg>
+      <div class="bt"><b>大维空间</b><i>Higher-Dimensional Space</i></div>
+    </div>
+
+    <header class="top">
+      <div class="kicker">Global Postgraduate Admissions Hub</div>
+      <h1>全球硕士选校总览</h1>
+      <p>一站式入口 · 美国（US News 2027）· 香港（大湾区）· 香港（六校）· 澳门 · 新加坡。各大方向全日制授课型研究生申请手册由「大维空间」独立整理，点击卡片直达对应手册。</p>
+    </header>
+
+    <div class="lead">
+      以 <b>US News 2027</b> 美国硕士总览为<b>榜首</b>，并聚焦 <b>港 / 澳 / 新</b> 升学方向的<b>全日制授课型研究生（Taught Master's）</b>项目，含大湾区校区、中文授课标注、入学门槛、语言要求、学费与申请截止。
+      数据为 <b>2026–2027 申请季</b>整理，正式申请请以各校当季官网为准。
+    </div>
+
+    <!-- 第一行：美国（榜首）· 香港大湾区 · 香港六校 -->
+    <div class="rows">
+      <div class="row">
+        <div class="card" style="--rc:#7ea8e0">
+          <span class="ribbon"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M5 17 L3 7 L8 11 L12 4 L16 11 L21 7 L19 17 Z M4 19 H20 V21 H4 Z"/></svg>榜首 · TOP PICK</span>
+          <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="40" width="60"/><g fill="#b22234"><rect height="3.08" width="60" y="0"/><rect height="3.08" width="60" y="6.15"/><rect height="3.08" width="60" y="12.31"/><rect height="3.08" width="60" y="18.46"/><rect height="3.08" width="60" y="24.62"/><rect height="3.08" width="60" y="30.77"/><rect height="3.08" width="60" y="36.92"/></g><rect fill="#3c3b6e" height="21.54" width="26"/><g fill="#fff"><circle cx="4" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="16" cy="4" r="1.1"/><circle cx="22" cy="4" r="1.1"/><circle cx="7" cy="10" r="1.1"/><circle cx="13" cy="10" r="1.1"/><circle cx="19" cy="10" r="1.1"/><circle cx="4" cy="16" r="1.1"/><circle cx="10" cy="16" r="1.1"/><circle cx="16" cy="16" r="1.1"/><circle cx="22" cy="16" r="1.1"/></g></svg></div>
+          <h2>美国硕士选校手册</h2>
+          <div class="en">United States · US News 2027 TOP 60</div>
+          <div class="desc">US News 2027 全美最佳研究生院 · 2027 入学全日制硕士项目总览（按学院整理）：TOP 60 院校、各专业学院排名、项目要点、申请要求与官网直链，支持筛选与详情查看。</div>
+          <div class="meta"><span>US News 2027</span><span>TOP 60</span><span>按学院</span><span>硕士项目</span></div>
+          <a class="go" href="../usnews/index.html" rel="noopener" target="_blank">
+            查看美国手册
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+          </a>
+        </div>
+
+        <div class="card" style="--rc:#e8c25a">
+          <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#de2910" height="40" width="60"/><g fill="#fff" transform="translate(30,20)"><circle r="2.6"/><ellipse cx="0" cy="-8" rx="2.7" ry="5"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(288)"/></g></svg></div>
+          <h2>香港高校（含大湾区校区）研究生全览</h2>
+          <div class="en">Hong Kong · Greater Bay Area Campuses</div>
+          <div class="desc">香港高校（含大湾区校区）全日制授课型研究生项目全览：覆盖港校本部及大湾区校区硕士项目、入学要求、授课语言与申请截止日期，逐校逐专业整理。</div>
+          <div class="meta"><span>大湾区校区</span><span>授课型硕士</span><span>入学要求</span><span>申请截止</span></div>
+          <a class="go" href="../hkpostgrad/index.html" rel="noopener" target="_blank">
+            查看香港（大湾区）手册
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+          </a>
+        </div>
+
+        <div class="card" style="--rc:#e0623c">
+          <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#de2910" height="40" width="60"/><g fill="#fff" transform="translate(30,20)"><circle r="2.6"/><ellipse cx="0" cy="-8" rx="2.7" ry="5"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="2.7" ry="5" transform="rotate(288)"/></g></svg></div>
+          <h2>香港六校硕士项目 · 中文授课标注</h2>
+          <div class="en">Hong Kong · 6 Universities, CN-taught</div>
+          <div class="desc">香港六校硕士项目全览，重点标注中文授课项目（含都会、岭南等），含学制、学费、授课语言、英语要求与首轮 / 次轮两轮申请截止。</div>
+          <div class="meta"><span>香港六校</span><span>中文授课标注</span><span>学制 / 学费</span><span>两轮申请</span></div>
+          <a class="go" href="../hkmsc/index.html" rel="noopener" target="_blank">
+            查看香港（六校）手册
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 第二行：澳门 · 新加坡 -->
+      <div class="row">
+        <div class="card" style="--rc:#7fc59a">
+          <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#009b3a" height="40" width="60"/><g fill="#fff" transform="translate(30,21)"><ellipse cx="0" cy="0" rx="3.6" ry="8.5"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(60)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(120)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(180)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(240)"/><ellipse cx="0" cy="0" rx="3.6" ry="8.5" transform="rotate(300)"/><circle cx="0" cy="0" r="2.8"/></g><path d="M0 36 Q15 32 30 36 T60 36 V40 H0 Z" fill="#fff" opacity=".85"/><g fill="#fff"><circle cx="14" cy="9" r="1.5"/><circle cx="22" cy="6" r="1.5"/><circle cx="30" cy="5" r="1.5"/><circle cx="38" cy="6" r="1.5"/><circle cx="46" cy="9" r="1.5"/></g></svg></div>
+          <h2>澳门高校授课型研究生大全</h2>
+          <div class="en">Macau · Taught Postgraduate</div>
+          <div class="desc">澳门高校全日制授课型研究生项目大全：覆盖澳大、澳科大、理工、旅游等校硕士项目、入学门槛、授课语言与申请时间线，逐校逐专业整理。</div>
+          <div class="meta"><span>澳门高校</span><span>授课型硕士</span><span>入学门槛</span><span>申请时间线</span></div>
+          <a class="go" href="../macau/index.html" rel="noopener" target="_blank">
+            查看澳门手册
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+          </a>
+        </div>
+
+        <div class="card" style="--rc:#e08a5a">
+          <div class="flag"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg"><rect fill="#ef3340" height="20" width="60"/><rect fill="#fff" height="20" width="60" y="20"/><g transform="translate(15,10)"><circle fill="#fff" r="7"/><circle cx="3.2" fill="#ef3340" r="6"/></g><g fill="#fff" transform="translate(26,7)"><circle cx="0" cy="-3" r="1.4"/><circle cx="2.85" cy="-0.9" r="1.4"/><circle cx="1.76" cy="2.43" r="1.4"/><circle cx="-1.76" cy="2.43" r="1.4"/><circle cx="-2.85" cy="-0.9" r="1.4"/></g><g fill="#fff" transform="translate(33,12)"><circle cx="0" cy="-3" r="1.4"/><circle cx="2.85" cy="-0.9" r="1.4"/><circle cx="1.76" cy="2.43" r="1.4"/><circle cx="-1.76" cy="2.43" r="1.4"/><circle cx="-2.85" cy="-0.9" r="1.4"/></g><g fill="#fff" transform="translate(40,7)"><circle cx="0" cy="-3" r="1.4"/><circle cx="2.85" cy="-0.9" r="1.4"/><circle cx="1.76" cy="2.43" r="1.4"/><circle cx="-1.76" cy="2.43" r="1.4"/><circle cx="-2.85" cy="-0.9" r="1.4"/></g></svg></div>
+          <h2>新加坡公立大学授课型硕士总览</h2>
+          <div class="en">Singapore · Public Universities</div>
+          <div class="desc">新加坡公立大学全日制授课型硕士项目总览：覆盖 NUS、NTU、SMU 等校授课型硕士、入学要求、语言门槛、学费与申请轮次，逐校逐专业整理。</div>
+          <div class="meta"><span>公立大学</span><span>授课型硕士</span><span>入学要求</span><span>申请轮次</span></div>
+          <a class="go" href="../singapore/index.html" rel="noopener" target="_blank">
+            查看新加坡手册
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      大维空间 · Higher-Dimensional Space &nbsp;|&nbsp; 全球硕士选校总览（美国 · 香港 · 澳门 · 新加坡）<br>
+      各手册内容由「大维空间」独立整理，仅供选校参考；分数线与截止日期 <b>因专业 / 年份而异</b>，请以各校官方当季发布为准。
+      <div class="legend">
+        <span><i style="background:var(--gold)"></i>跳转均在新标签打开</span>
+        <span>数据核实于 2026–2027 申请季</span>
+      </div>
+      <div class="backtop"><a href="../index.html">← 返回本科选校总览</a></div>
+      <div class="copy">
+        © 2026 大维空间 Higher-Dimensional Space · 保留所有权利<br>
+        本站点内容、设计与编排的著作权归大维空间所有；未经书面授权，<b>禁止复制、转载、转售、再分发或据以制作衍生品</b>。任何变更与再发布仅可由著作权人或其授权协同者进行。
+      </div>
+    </footer>
+  </div>
+
+    <!-- ===== 我的收藏（已接入真实云服务：按用户隔离，跨设备同步） ===== -->
+  <div aria-hidden="true" class="auth-mask" id="authMask">
+    <div class="auth-card">
+      <button aria-label="关闭" class="auth-x" id="authClose" type="button">×</button>
+      <h3>登录以同步收藏</h3>
+      <p class="auth-sub">登录后，「我的收藏」将保存在云端，可在任意设备访问。邮箱即账号，无需单独注册页。</p>
+      <div class="auth-err" id="authErr" style="display:none"></div>
+
+      <div class="auth-toggle">
+        <span class="active" id="modePwd" role="button" tabindex="0">密码登录</span>
+        <span id="modeOtp" role="button" tabindex="0">验证码注册 / 登录</span>
+      </div>
+
+      <div id="pwdBox">
+        <label for="authEmail">邮箱</label>
+        <input autocomplete="email" id="authEmail" placeholder="you@example.com" type="email">
+        <label for="authPwd">密码</label>
+        <input autocomplete="current-password" id="authPwd" placeholder="你的密码" type="password">
+        <button class="auth-btn" id="btnPwdLogin" type="button">登录</button>
+        <button class="auth-link" id="btnForgot" type="button">忘记密码？</button>
+      </div>
+
+      <div id="otpBox" style="display:none">
+        <label for="authEmail2">邮箱</label>
+        <input autocomplete="email" id="authEmail2" placeholder="you@example.com" type="email">
+        <label for="authNewPwd">设置密码（仅新账号需要，已有账号可留空）</label>
+        <input autocomplete="new-password" id="authNewPwd" placeholder="留空则仅用验证码登录" type="password">
+        <button class="auth-btn" id="btnSendOtp" type="button">发送验证码</button>
+        <label for="authOtp">验证码</label>
+        <input autocomplete="one-time-code" id="authOtp" inputmode="numeric" placeholder="6 位邮箱验证码" type="text">
+        <button class="auth-btn" id="btnOtpLogin" type="button">注册 / 登录</button>
+      </div>
+
+      <div class="auth-busy" id="authBusy" style="display:none">处理中…</div>
+    </div>
+  </div>
+
+  <button class="fav-fab" id="favFab" type="button">♥ 我的收藏 <span class="badge" id="favCount">0</span></button>
+  <div aria-hidden="true" class="fav-panel" id="favPanel">
+    <h3>我的收藏指南</h3>
+    <div id="favList"></div>
+    <div class="fav-note">收藏已接入真实云服务（按你的账号隔离，跨设备同步）。退出登录后仅本机不可见，重新登录即可恢复。</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script>
+  (function(){
+    "use strict";
+
+    // ---- WorkBuddy 云初始化（仅使用 publicConfig 中的四个公共字段）----
+    var publicConfig = {
+      endpoint: "https://summa-ug-app-81813.app.workbuddy.host",
+      oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+      publishableKey: "wbpk_NYh64RwJIQ3CP8tydF49Gk_lvOgrxOrYHZaKnAGC67fPYY92Fq5fcKi"
+    };
+    var cloud = WorkBuddyCloud.createWorkBuddyCloud(publicConfig);
+
+    // ---- 页面元素 ----
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+    var fab = document.getElementById("favFab");
+    var panel = document.getElementById("favPanel");
+    var listEl = document.getElementById("favList");
+    var countEl = document.getElementById("favCount");
+
+    // ---- 登录弹窗元素 ----
+    var mask = document.getElementById("authMask");
+    var authErr = document.getElementById("authErr");
+    var authBusy = document.getElementById("authBusy");
+    var modePwd = document.getElementById("modePwd");
+    var modeOtp = document.getElementById("modeOtp");
+    var pwdBox = document.getElementById("pwdBox");
+    var otpBox = document.getElementById("otpBox");
+    var emailEl = document.getElementById("authEmail");
+    var pwdEl = document.getElementById("authPwd");
+    var email2El = document.getElementById("authEmail2");
+    var newPwdEl = document.getElementById("authNewPwd");
+    var otpEl = document.getElementById("authOtp");
+    var btnPwdLogin = document.getElementById("btnPwdLogin");
+    var btnForgot = document.getElementById("btnForgot");
+    var btnSendOtp = document.getElementById("btnSendOtp");
+    var btnOtpLogin = document.getElementById("btnOtpLogin");
+
+    var favList = [];      // [{item_key, title, url}]
+    var session = null;
+    var pendingOtp = null; // {email, verificationId, isExistingUser}
+
+    function keyOf(href){ return (href||"").replace(/^\/|\/$/g, ""); }
+    function err(msg){ authErr.textContent = msg || "出错了，请稍后重试"; authErr.style.display = "block"; }
+    function clearErr(){ authErr.style.display = "none"; }
+    function busy(on){ authBusy.style.display = on ? "block" : "none"; }
+    function openAuth(){ clearErr(); mask.classList.add("show"); mask.setAttribute("aria-hidden","false"); }
+    function closeAuth(){ mask.classList.remove("show"); mask.setAttribute("aria-hidden","true"); }
+    function requireAuth(){ if (session) return true; openAuth(); return false; }
+
+    // ---- 云端收藏读写（真实 database，按用户隔离：owner_id = auth.uid()）----
+    async function cloudLoad(){
+      var r = await cloud.database.from("favorites").select("item_key, title, url").order("created_at", { ascending: true });
+      if (r.error) throw r.error;
+      return r.data || [];
+    }
+    async function cloudAdd(item){
+      var r = await cloud.database.from("favorites").insert({ item_key: item.item_key, title: item.title, url: item.url }).select();
+      if (r.error){ if (r.error.code === "23505") return; throw r.error; }
+    }
+    async function cloudRemove(item_key){
+      var r = await cloud.database.from("favorites").delete().eq("item_key", item_key).select();
+      if (r.error) throw r.error;
+    }
+    async function refreshFavs(){
+      try { favList = await cloudLoad(); } catch(e){ favList = []; }
+      renderAll();
+    }
+    function isFav(href){ var k = keyOf(href); return favList.some(function(x){ return x.item_key === k; }); }
+    function paintCard(card){
+      var btn = card.querySelector(".fav"); if (!btn) return;
+      var on = isFav(card._href);
+      btn.classList.toggle("on", on);
+      btn.textContent = on ? "♥ 已收藏" : "♡ 收藏";
+    }
+    function renderAll(){
+      countEl.textContent = favList.length;
+      cards.forEach(paintCard);
+      if (!favList.length){
+        listEl.innerHTML = '<div class="empty">还没有收藏任何指南。登录后点击卡片上的「♡ 收藏」即可加入，并在任意设备同步。</div>';
+        return;
+      }
+      listEl.innerHTML = favList.map(function(x){
+        return '<div class="fav-item"><a href="'+x.url+'" target="_blank" rel="noopener">'+x.title+'</a>'
+             + '<button class="rm" data-key="'+x.item_key+'" type="button">移除</button></div>';
+      }).join("");
+      Array.prototype.forEach.call(listEl.querySelectorAll(".rm"), function(b){
+        b.addEventListener("click", async function(){
+          try { await cloudRemove(b.getAttribute("data-key")); await refreshFavs(); } catch(e){}
+        });
+      });
+    }
+    function makeFavBtn(card){
+      var h2 = card.querySelector("h2");
+      var go = card.querySelector("a.go");
+      if (!h2 || !go) return;
+      card._href = go.getAttribute("href");
+      card._title = h2.textContent.trim();
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "fav";
+      btn.addEventListener("click", async function(e){
+        e.preventDefault(); e.stopPropagation();
+        if (!requireAuth()) return;
+        var k = keyOf(card._href);
+        try {
+          if (isFav(card._href)) { await cloudRemove(k); } else { await cloudAdd({ item_key: k, title: card._title, url: card._href }); }
+          await refreshFavs();
+        } catch(e2){}
+      });
+      card.appendChild(btn);
+    }
+
+    // ---- 登录 / 注册 ----
+    function setMode(otp){
+      modePwd.classList.toggle("active", !otp);
+      modeOtp.classList.toggle("active", otp);
+      pwdBox.style.display = otp ? "none" : "block";
+      otpBox.style.display = otp ? "block" : "none";
+      clearErr();
+    }
+    modePwd.addEventListener("click", function(){ setMode(false); });
+    modeOtp.addEventListener("click", function(){ setMode(true); });
+    document.getElementById("authClose").addEventListener("click", closeAuth);
+    mask.addEventListener("click", function(e){ if (e.target === mask) closeAuth(); });
+
+    btnPwdLogin.addEventListener("click", async function(){
+      clearErr();
+      var email = emailEl.value.trim(), password = pwdEl.value;
+      if (!email || !password){ err("请输入邮箱和密码"); return; }
+      busy(true);
+      var r = await cloud.auth.signInWithPassword({ email: email, password: password });
+      busy(false);
+      if (r.error){ err("账号或密码不正确"); return; }
+      onSignedIn(r.data);
+    });
+    btnForgot.addEventListener("click", async function(){
+      clearErr();
+      var email = emailEl.value.trim();
+      if (!email){ err("请输入邮箱后点击忘记密码"); return; }
+      busy(true);
+      var r = await cloud.auth.resetPasswordForEmail(email);
+      busy(false);
+      if (r.error){ err("发送失败，请稍后重试"); return; }
+      err("重置链接已发送至你的邮箱，请查收。");
+    });
+    btnSendOtp.addEventListener("click", async function(){
+      clearErr();
+      var email = email2El.value.trim();
+      if (!email){ err("请输入邮箱"); return; }
+      busy(true);
+      var r = await cloud.auth.sendOtp({ email: email });
+      busy(false);
+      if (r.error){ err("验证码发送失败，请稍后重试"); return; }
+      pendingOtp = { email: email, verificationId: r.data.verificationId, isExistingUser: r.data.isExistingUser };
+      err("验证码已发送至 " + email + "，请查收（新账号请同时设置密码）。");
+    });
+    btnOtpLogin.addEventListener("click", async function(){
+      clearErr();
+      if (!pendingOtp){ err("请先点击「发送验证码」"); return; }
+      var token = otpEl.value.trim();
+      if (!token){ err("请输入验证码"); return; }
+      busy(true);
+      var r = await cloud.auth.verifyOtp({
+        email: pendingOtp.email,
+        verificationId: pendingOtp.verificationId,
+        isExistingUser: pendingOtp.isExistingUser,
+        token: token,
+        password: pendingOtp.isExistingUser ? undefined : newPwdEl.value
+      });
+      busy(false);
+      if (r.error){ err("验证码无效或已过期"); return; }
+      pendingOtp = null; otpEl.value = "";
+      onSignedIn(r.data);
+    });
+    function onSignedIn(sess){
+      session = sess; closeAuth(); refreshFavs();
+    }
+
+    // ---- 启动 ----
+    async function boot(){
+      try {
+        var s = await cloud.auth.getSession();
+        if (s && s.data){ session = s.data; await refreshFavs(); }
+      } catch(e){}
+    }
+    if (cloud.auth.onAuthStateChange){
+      cloud.auth.onAuthStateChange(function(event, sess){
+        if (event === "SIGNED_OUT"){ session = null; favList = []; renderAll(); }
+      });
+    }
+    cards.forEach(makeFavBtn);
+    renderAll();
+    fab.addEventListener("click", function(){
+      if (!requireAuth()) return;
+      var show = panel.classList.toggle("show");
+      panel.setAttribute("aria-hidden", show ? "false" : "true");
+    });
+    boot();
+  })();
+  </script>
+<script>
+(function(){
+  var BUILD='2026-11-13.1606';
+  try{ if(new URL(location.href).searchParams.get('v')===BUILD) return; }catch(e){}
+  try{ if(sessionStorage.getItem('pg.vtry')===BUILD) return; }catch(e){}
+  try{
+    fetch('/version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.build||j.build===BUILD) return;
+      try{ sessionStorage.setItem('pg.vtry',BUILD); }catch(e){}
+      var u=new URL(location.href); u.searchParams.set('v',j.build);
+      location.replace(u.toString());
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){/*__dw_sc_fix*/
+  try{
+    var sc=new URLSearchParams(location.search).get("sharecode")||"X4FZ6F6JKD";
+    var a=document.querySelectorAll("a[href]");
+    for(var i=0;i<a.length;i++){
+      var h=a[i].getAttribute("href");
+      if(!h) continue;
+      if(/^(https?:|mailto:|tel:|javascript:|#|\/\/)/i.test(h)) continue;
+      if(h.indexOf("sharecode=")>-1) continue;
+      a[i].setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"sharecode="+sc);
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
